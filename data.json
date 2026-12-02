@@ -163,8 +163,15 @@
    "name": "Heidi H",
    "at": "2026-12-02T12:50:31.428Z",
    "repeat": false
+  },
+  {
+   "door": 2,
+   "pid": "p26",
+   "name": "Signe",
+   "at": "2026-12-02T12:51:28.976Z",
+   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-02T12:50:31.945Z"
+ "updated": "2026-12-02T12:51:29.496Z"
 }

@@ -1,0 +1,151 @@
+{
+ "people": [
+  {
+   "id": "p01",
+   "name": "Nina B",
+   "away": false
+  },
+  {
+   "id": "p02",
+   "name": "Amela",
+   "away": false
+  },
+  {
+   "id": "p03",
+   "name": "Arabella",
+   "away": false
+  },
+  {
+   "id": "p04",
+   "name": "Erik",
+   "away": false
+  },
+  {
+   "id": "p05",
+   "name": "Hanne",
+   "away": false
+  },
+  {
+   "id": "p06",
+   "name": "Kristine",
+   "away": false
+  },
+  {
+   "id": "p07",
+   "name": "Lissi",
+   "away": false
+  },
+  {
+   "id": "p08",
+   "name": "Maiken",
+   "away": false
+  },
+  {
+   "id": "p09",
+   "name": "Mathilde",
+   "away": false
+  },
+  {
+   "id": "p10",
+   "name": "Natasha",
+   "away": false
+  },
+  {
+   "id": "p11",
+   "name": "Rikke",
+   "away": false
+  },
+  {
+   "id": "p12",
+   "name": "Sander",
+   "away": false
+  },
+  {
+   "id": "p13",
+   "name": "Sandra",
+   "away": false
+  },
+  {
+   "id": "p14",
+   "name": "Thomas B",
+   "away": false
+  },
+  {
+   "id": "p15",
+   "name": "Tim",
+   "away": false
+  },
+  {
+   "id": "p16",
+   "name": "Anne",
+   "away": false
+  },
+  {
+   "id": "p17",
+   "name": "Arne",
+   "away": false
+  },
+  {
+   "id": "p18",
+   "name": "Camilla",
+   "away": false
+  },
+  {
+   "id": "p19",
+   "name": "Heidi H",
+   "away": false
+  },
+  {
+   "id": "p20",
+   "name": "Heidi P",
+   "away": false
+  },
+  {
+   "id": "p21",
+   "name": "Jeanette",
+   "away": false
+  },
+  {
+   "id": "p22",
+   "name": "Kamma",
+   "away": false
+  },
+  {
+   "id": "p23",
+   "name": "Kako",
+   "away": false
+  },
+  {
+   "id": "p24",
+   "name": "Martin",
+   "away": false
+  },
+  {
+   "id": "p25",
+   "name": "Nina",
+   "away": false
+  },
+  {
+   "id": "p26",
+   "name": "Signe",
+   "away": false
+  },
+  {
+   "id": "p27",
+   "name": "Thomas Lund",
+   "away": false
+  },
+  {
+   "id": "p28",
+   "name": "Thomas A",
+   "away": false
+  },
+  {
+   "id": "p29",
+   "name": "Christian",
+   "away": false
+  }
+ ],
+ "draws": [],
+ "bonusCount": 5
+}

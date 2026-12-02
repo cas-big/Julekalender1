@@ -16,6 +16,7 @@
    LAYOUT status bar on top, calendar full width, then participants and winner list side by side; stacks on phones */
 :root{color-scheme:dark;--bg:#0c241e;--panel:#12342b;--line:#2b5a4a;--ink:#f6f3ec;--muted:#b9cdc4;--red:#c41e2e;--redd:#7d0f1b;--green:#1d6b50;--gold:#e5b24a;--snow:#f7f5f0}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(18px,3vw,36px);padding-inline:max(4vw,16px)}
@@ -43,9 +44,7 @@ h2{font-size:26px}
 .sky .serif{font-size:clamp(36px,6vw,64px);color:#fff}
 .hint{margin:0;background:var(--snow);color:#5a0d17;font-weight:800;padding:8px clamp(16px,3vw,32px);font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.3vw,14px);padding:clamp(12px,2vw,24px)}
-#bonus{display:flex;justify-content:center;padding:0 clamp(12px,2vw,24px) clamp(12px,2vw,24px)}
-.door{position:relative;aspect-ratio:1/1.08;border:0;padding:0;background:none;perspective:800px;cursor:pointer;font:inherit;color:inherit}
-.door.bonus{aspect-ratio:auto;width:min(100%,340px);height:96px}
+.door{position:relative;aspect-ratio:1/1.08;border:0;padding:0;background:none;perspective:1600px;cursor:pointer;font:inherit;color:inherit}
 .flap{position:absolute;inset:0;border-radius:8px;display:grid;place-items:center;transform-origin:left center;transition:transform .95s cubic-bezier(.3,.7,.2,1),box-shadow .3s;box-shadow:0 3px 0 rgba(0,0,0,.28)}
 .flap::after{content:"";position:absolute;inset:6px;border:1.5px dashed currentColor;border-radius:5px;opacity:.35}
 .num{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(28px,4.6vw,52px);line-height:1}
@@ -56,8 +55,8 @@ h2{font-size:26px}
 .p3 .flap{background:var(--gold);color:#5a0d17}
 .door:not(.open):hover .flap{transform:rotateY(-14deg)}
 .door.due .flap{box-shadow:0 0 0 3px var(--gold),0 0 24px 4px rgba(229,178,74,.75)}
-.door.open .flap{transform:rotateY(-106deg);box-shadow:none;pointer-events:none}
-.inside{position:absolute;inset:0;border-radius:8px;background:radial-gradient(circle at 50% 35%,#5d0f19,#240408 75%);box-shadow:inset 0 5px 12px rgba(0,0,0,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;text-align:center}
+.door.open .flap{transform:rotateY(-80deg);box-shadow:none;pointer-events:none}
+.inside{position:absolute;inset:0;border-radius:8px;background:radial-gradient(circle at 50% 35%,#5d0f19,#240408 75%);box-shadow:inset 0 5px 12px rgba(0,0,0,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px 8px 18%;text-align:center}
 .inside b{font-size:clamp(13px,1.6vw,18px);line-height:1.15;overflow-wrap:anywhere;color:#fff}
 .inside small{font-size:13px;color:var(--gold)}
 .candy{width:46%;max-width:58px;height:auto}
@@ -107,9 +106,27 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:40px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--snow);color:#3a0a10;font-weight:800;padding:12px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:20;max-width:calc(100% - 32px)}
 .toast[hidden]{display:none}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}.tools{justify-content:flex-start}.sky .txt{max-width:80%}}
+@media(max-width:700px){.bgrid{grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.top{grid-template-columns:minmax(0,1fr)}.tools{justify-content:flex-start}.sky .txt{max-width:80%}}
 @media(max-width:420px){.mot{display:none}.addrow{flex-direction:column}.addrow .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.flap{transition:none}#reel.win{animation:none}}
+.adminbar{background:var(--gold);color:#3a0a10;padding:10px max(4vw,16px)}
+.adminbar[hidden],.bonusrow[hidden]{display:none}
+.abin{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.abin #sync{font-weight:700}
+.abin #sync.err{color:#8e1220}
+.conn{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.conn input,#bonusN{font:16px "Nunito Sans",sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #9a7425;background:#fff8e6;color:#3a0a10;flex:1 1 150px}
+#bonusN{flex:0 0 90px;background:#0b2620;color:var(--ink);border-color:var(--line)}
+.adminbar .btn{background:#fff8e6;color:#3a0a10;border-color:#9a7425}
+.adminbar .btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+.bonusrow{padding:0 clamp(12px,2vw,24px) clamp(14px,2vw,24px)}
+.bl{margin:4px 0 10px;font-family:"DM Serif Display",Georgia,serif;font-size:24px;color:#fff}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,150px));gap:clamp(8px,1.3vw,14px)}
+.door.bonus .num{font-size:clamp(24px,3.4vw,38px)}
+.awaytag{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.ro .edit{display:none}
+.ro .door:not(.open){cursor:default}
+.ro .door:not(.open):hover .flap{transform:none}
 </style>
 </head>
 <body>
@@ -124,6 +141,22 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:40px}
   </symbol>
 </svg>
 
+<div class="adminbar" id="adminbar" hidden>
+  <div class="wrap abin">
+    <b>Administrator</b>
+    <span id="sync" role="status"></span>
+    <form id="connect" class="conn" autocomplete="off">
+      <input id="owner" placeholder="GitHub-brugernavn" aria-label="GitHub-brugernavn">
+      <input id="repo" placeholder="Repository" aria-label="Repository">
+      <input id="token" type="password" placeholder="Nøgle (github_pat_…)" aria-label="GitHub-nøgle">
+      <button class="btn red" type="submit">Forbind</button>
+    </form>
+    <span id="connected" hidden></span>
+    <button class="btn" id="migrate" type="button" hidden></button>
+    <button class="btn" id="logout" type="button" hidden>Glem nøgle</button>
+  </div>
+</div>
+
 <header class="band top wrap">
   <div>
     <h1>Kontorets julekalender</h1>
@@ -131,20 +164,23 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:40px}
     <p class="note" id="note"></p>
   </div>
   <div class="tools">
-    <button class="btn" id="undo" type="button">Fortryd seneste</button>
+    <button class="btn edit" id="undo" type="button">Fortryd seneste</button>
     <a class="btn" href="#deltagere" style="display:inline-flex;align-items:center;text-decoration:none">Deltagere</a>
   </div>
 </header>
 
 <main class="band" style="padding-top:0">
-  <section class="board" aria-label="Julekalender med 24 låger">
+  <section class="board" aria-label="Julekalender">
     <div class="sky">
       <svg id="skysvg" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
       <div class="txt"><div class="serif">December</div></div>
     </div>
     <p class="hint" id="hint"></p>
     <div class="grid" id="grid"></div>
-    <div id="bonus" hidden></div>
+    <div class="bonusrow" id="bonus" hidden>
+      <p class="bl">Bonuslåger</p>
+      <div class="bgrid" id="bgrid"></div>
+    </div>
   </section>
 </main>
 
@@ -152,31 +188,32 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:40px}
   <div class="cols wrap">
     <div class="panel" id="deltagere">
       <div class="ph"><h2>Deltagere</h2><span id="pcount"></span></div>
-      <div class="sample" id="samplebox" hidden>
-        <p>Navnene er eksempler. Erstat dem med jeres egne.</p>
-        <button class="btn" id="clearSample" type="button">Fjern eksempelnavne</button>
-      </div>
-      <label for="names">Tilføj navne (ét pr. linje, eller adskilt med komma)</label>
-      <div class="addrow">
-        <textarea id="names" rows="2" placeholder="Fx Anne, Bo, Christina"></textarea>
-        <button class="btn gold" id="add" type="button">Tilføj</button>
+      <div class="edit">
+        <label for="names">Tilføj navne (ét pr. linje, eller adskilt med komma)</label>
+        <div class="addrow">
+          <textarea id="names" rows="2" placeholder="Fx Anne, Bo, Christina"></textarea>
+          <button class="btn gold" id="add" type="button">Tilføj</button>
+        </div>
       </div>
       <ul class="people" id="people"></ul>
-      <p class="small">Markér kolleger som "Væk" ved ferie eller sygdom. Så bliver de ikke trukket, men beholder deres chance til de er tilbage.</p>
+      <p class="small edit">Markér kolleger som "Væk" ved ferie eller sygdom. Så bliver de ikke trukket, men beholder deres chance, til de er tilbage.</p>
     </div>
 
     <div class="panel">
       <div class="ph"><h2>Vinderliste</h2><span id="lcount"></span></div>
       <div id="log"></div>
-      <details>
+      <details class="edit">
         <summary>Indstillinger og backup</summary>
-        <label class="opt"><input type="checkbox" id="bonusChk"><span>Bonuslåge (★): en ekstra låge, der trækkes blandt dem, som ikke har vundet. Praktisk hvis I er flere end 24.</span></label>
-        <p class="small">Kalenderen gemmes kun i denne browser. Kopiér en backup, så I ikke mister vinderlisten, hvis browserdata bliver ryddet eller I skifter computer.</p>
+        <label for="bonusN" style="margin-top:14px">Antal bonuslåger</label>
+        <div class="row" style="margin-top:0">
+          <input id="bonusN" type="number" min="0" max="20" inputmode="numeric">
+          <button class="btn" id="bonusFit" type="button">Så alle får en låge</button>
+        </div>
+        <p class="small">Bonuslågerne trækkes blandt dem, der ikke har vundet endnu, og lyser op, når alle 24 almindelige låger er åbnet.</p>
         <div class="row">
           <button class="btn" id="copy" type="button">Kopiér backup</button>
           <button class="btn" id="load" type="button">Indlæs backup</button>
           <button class="btn" id="reset" type="button">Luk alle låger</button>
-          <button class="btn" id="restore" type="button">Gendan kontorets navneliste</button>
         </div>
         <label for="bk" style="margin-top:14px">Backup-tekst</label>
         <textarea id="bk" rows="3" placeholder="Indsæt en backup her og tryk Indlæs backup"></textarea>
@@ -185,7 +222,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:40px}
   </div>
 </section>
 
-<footer class="band">Vinderen findes med browserens kryptografiske tilfældighedsgenerator, og ingen kan vinde to gange, før alle til stede har vundet.</footer>
+<footer class="band"><span id="foot"></span><br>Vinderen findes med browserens kryptografiske tilfældighedsgenerator, og ingen kan vinde to gange, før alle til stede har vundet.</footer>
 
 <div class="ov" id="ov" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -200,35 +237,102 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:40px}
 
 <script>
 {
-const KEY='julekalender-v1';
+const OLDKEY='julekalender-v1',CFGKEY='julekalender-admin';
 const ORDER=[7,15,1,22,10,19,3,13,24,5,17,9,20,2,12,23,8,16,4,21,11,6,18,14];
-const OLD_SAMPLE=['Anne','Mette','Lars','Jens','Søren','Camilla','Mads','Louise','Peter','Sofie','Henrik','Line','Thomas','Maria','Rasmus','Julie','Kasper','Ida','Morten','Signe','Frederik','Emma','Niels','Karen','Jonas'];
-const NAMES=['Nina B','Amela','Arabella','Erik','Hanne','Kristine','Lissi','Maiken','Mathilde','Natasha','Rikke','Sander','Sandra','Thomas B','Tim','Anne','Arne','Camilla','Heidi','Jeanette','Kamma','Kako','Martin','Nina','Signe','Thomas Lund','Thomas A','Christian'];
 const MONTHS=['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
+const ADMIN=location.hash==='#admin';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return Math.floor(a[0]/4294967296*n)};
-let state=null,pendingOpen=null,busy=false,curN=0,toastT=0;
-
-const fresh=()=>({people:NAMES.map(name=>({id:uid(),name,away:false})),draws:[],bonus:false,sample:false});
-const key=list=>list.map(x=>x.toLowerCase()).sort().join('|');
-function useList(st){const ppl=NAMES.map(name=>({id:uid(),name,away:false}));const by=new Map(ppl.map(p=>[p.name.toLowerCase(),p]));for(const d of st.draws){const p=by.get(String(d.name).toLowerCase());if(p)d.pid=p.id}st.people=ppl;st.sample=false;return st}
-function migrate(st){if(st&&key(st.people.map(p=>p.name))===key(OLD_SAMPLE)){st.draws=[];useList(st)}return st}
-const valid=s=>!!s&&Array.isArray(s.people)&&Array.isArray(s.draws);
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))return s}catch(e){}return null}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-const drawFor=n=>state.draws.find(d=>d.door===n);
-const isDue=n=>{const t=new Date();return n<=24&&t.getMonth()===11&&t.getDate()>=n};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const hhmm=d=>String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0');
 const fmt=iso=>{const d=new Date(iso);return d.getDate()+'. '+MONTHS[d.getMonth()]};
-const doorName=n=>n===25?'Bonuslågen':'Låge '+n;
+const valid=s=>!!s&&typeof s==='object'&&Array.isArray(s.people)&&Array.isArray(s.draws);
+function norm(s){if(!valid(s))return null;if(typeof s.bonusCount!=='number')s.bonusCount=s.bonus?1:0;delete s.bonus;delete s.sample;return s}
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+let state={people:[],draws:[],bonusCount:0},loaded=false,loadErr=false,connected=false;
+let pendingOpen=null,busy=false,replaying=false,curN=0,toastT=0,pushT=0,chain=Promise.resolve();
+let cfg=lsGet(CFGKEY)||{};
+
+const canEdit=()=>ADMIN&&connected;
+const drawFor=n=>state.draws.find(d=>d.door===n);
+const allRegularOpen=()=>ORDER.every(n=>drawFor(n));
+const isDue=n=>{if(n>24)return allRegularOpen();const t=new Date();return t.getMonth()===11&&t.getDate()>=n};
+const doorName=n=>n>24?'Bonuslåge '+(n-24):'Låge '+n;
 const present=()=>state.people.filter(p=>!p.away);
 const wonIds=()=>new Set(state.draws.map(d=>d.pid));
 const pool=()=>{const w=wonIds();return present().filter(p=>!w.has(p.id))};
 
-function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3800)}
+function setSync(msg,err){const s=$('#sync');s.textContent=msg;s.classList.toggle('err',!!err)}
 
+/* ---------- GitHub ---------- */
+const enc=str=>{const b=new TextEncoder().encode(str);let x='';for(let i=0;i<b.length;i++)x+=String.fromCharCode(b[i]);return btoa(x)};
+const dec=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+function errText(st){return st===401?'nøglen er ugyldig eller udløbet':st===403?'nøglen må ikke skrive til dette repository':st===404?'repository eller fil ikke fundet, tjek navnene og nøglens adgang':st===409||st===422?'filen blev ændret samtidig, prøv igen':'GitHub svarede '+st}
+async function gh(method,body){
+  let r;
+  try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/data.json`,{method,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+cfg.token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined})}
+  catch(e){throw new Error('ingen forbindelse til GitHub')}
+  return r;
+}
+async function remoteGet(){
+  const r=await gh('GET');
+  if(r.status===404)return{sha:null,data:null};
+  if(!r.ok)throw new Error(errText(r.status));
+  const j=await r.json();return{sha:j.sha,data:norm(JSON.parse(dec(j.content)))};
+}
+async function doPush(msg){
+  setSync('Gemmer …');
+  const {sha}=await remoteGet();
+  state.updated=new Date().toISOString();
+  const r=await gh('PUT',{message:msg,content:enc(JSON.stringify(state,null,1)),...(sha?{sha}:{})});
+  if(!r.ok)throw new Error(errText(r.status));
+  setSync('Gemt kl. '+hhmm(new Date()));
+}
+function push(msg){clearTimeout(pushT);const p=chain.then(()=>doPush(msg));chain=p.catch(e=>setSync('Ikke gemt: '+e.message,true));return p}
+function later(msg){clearTimeout(pushT);setSync('Gemmer om lidt …');pushT=setTimeout(()=>push(msg).catch(()=>{}),1200)}
+
+async function connect(){
+  setSync('Forbinder …');
+  try{
+    const {data}=await remoteGet();
+    connected=true;lsSet(CFGKEY,cfg);
+    if(data)state=data;else await push('Opret data.json');
+    loaded=true;loadErr=false;setSync('Forbundet');render();
+  }catch(e){connected=false;setSync('Kunne ikke forbinde: '+e.message,true);render();fetchPublic(true)}
+}
+
+/* ---------- Public read ---------- */
+async function fetchPublic(first){
+  if(canEdit()||busy||replaying)return;
+  try{
+    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw 0;
+    const next=norm(await r.json());if(!next)throw 0;
+    const prev=loaded?state:null;state=next;loaded=true;loadErr=false;
+    const fresh=prev&&!first&&!document.hidden?next.draws.filter(d=>!prev.draws.some(x=>x.door===d.door)):[];
+    if(fresh.length){render(new Set(fresh.map(d=>d.door)));replay(fresh)}else render();
+  }catch(e){if(first){loadErr=true;render()}}
+}
+async function replay(list){
+  replaying=true;
+  for(const d of list){
+    modal(doorName(d.door),'Ny låge åbnes','Trukket af administratoren','','');
+    await runReel(present().map(p=>p.name),d.name);
+    $('#mt').textContent='Tillykke!';$('#msub').textContent=`${d.name} åbner ${doorName(d.door).toLowerCase()}.`;
+    await wait(2600);ov.hidden=true;
+    const el=document.querySelector(`.door[data-n="${d.door}"]`);if(el)el.classList.add('open');
+    await wait(700);
+  }
+  replaying=false;
+}
+
+/* ---------- Drawing ---------- */
 function sky(){
   let s=1234567;const r=()=>(s=s*16807%2147483647)/2147483647;
   let h='<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081a30"/><stop offset="1" stop-color="#1b4660"/></linearGradient></defs><rect width="1200" height="200" fill="url(#sg)"/>';
@@ -238,8 +342,7 @@ function sky(){
   let x=-10;
   while(x<1210){
     const w=50+r()*70,b=40+r()*55,top=200-b,peak=18+r()*16;
-    if(r()<.28){
-      const th=40+r()*30;h+=`<path d="M${x+w/2} ${200-th-26} l${w*.38} ${th+26} h${-w*.76}z" fill="#0b2d24"/><path d="M${x+w/2} ${200-th-26} l${w*.16} ${11} h${-w*.32}z" fill="#f7f5f0"/>`;x+=w*.8;continue}
+    if(r()<.28){const th=40+r()*30;h+=`<path d="M${x+w/2} ${200-th-26} l${w*.38} ${th+26} h${-w*.76}z" fill="#0b2d24"/><path d="M${x+w/2} ${200-th-26} l${w*.16} ${11} h${-w*.32}z" fill="#f7f5f0"/>`;x+=w*.8;continue}
     h+=`<rect x="${x}" y="${top}" width="${w}" height="${b}" fill="#0d1d2b"/><path d="M${x-5} ${top} L${x+w/2} ${top-peak} L${x+w+5} ${top} z" fill="#0d1d2b"/><path d="M${x-6} ${top+1} L${x+w/2} ${top-peak-2} L${x+w+6} ${top+1} L${x+w+2} ${top+5} L${x+w/2} ${top-peak+5} L${x-2} ${top+5}z" fill="#f7f5f0"/>`;
     const cols=Math.max(1,Math.floor(w/26)),rows=Math.max(1,Math.floor(b/30));
     for(let c=0;c<cols;c++)for(let k=0;k<rows;k++)if(r()<.62)h+=`<rect x="${x+8+c*((w-16)/cols)}" y="${top+10+k*28}" width="10" height="13" rx="1" fill="#f3c25a"/>`;
@@ -250,61 +353,105 @@ function sky(){
 }
 
 function doorHTML(n,i,skip){
-  const d=drawFor(n),open=d&&n!==skip,pal=(i+Math.floor(i/6))%4;
-  const aria=d?`${doorName(n)}, vundet af ${esc(d.name)}`:`${doorName(n)}, træk en vinder`;
-  return `<button type="button" class="door p${pal}${n===25?' bonus':''}${open?' open':''}${!d&&isDue(n)?' due':''}" data-n="${n}" aria-label="${aria}"><span class="inside">${d?`<svg class="candy" viewBox="0 0 100 50" aria-hidden="true"><use href="#candy"/></svg><b>${esc(d.name)}</b><small>${doorName(n)}</small>`:''}</span><span class="flap"><svg class="mot" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><span class="num">${n===25?'★ Bonus':n}</span></span></button>`;
+  const d=drawFor(n),open=d&&!skip.has(n),pal=(i+Math.floor(i/6))%4;
+  const aria=d?`${doorName(n)}, vundet af ${esc(d.name)}`:canEdit()?`${doorName(n)}, træk en vinder`:`${doorName(n)}, ikke åbnet endnu`;
+  return `<button type="button" class="door p${pal}${n>24?' bonus':''}${open?' open':''}${!d&&isDue(n)?' due':''}" data-n="${n}" aria-label="${aria}"><span class="inside">${d?`<svg class="candy" viewBox="0 0 100 50" aria-hidden="true"><use href="#candy"/></svg><b>${esc(d.name)}</b><small>${doorName(n)}</small>`:''}</span><span class="flap"><svg class="mot" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg><span class="num">${n>24?'★'+(n-24):n}</span></span></button>`;
 }
 
-function render(just){
-  $('#grid').innerHTML=ORDER.map((n,i)=>doorHTML(n,i,just)).join('');
-  const b=$('#bonus');b.hidden=!state.bonus;b.innerHTML=state.bonus?doorHTML(25,3,just):'';
-  if(just)requestAnimationFrame(()=>requestAnimationFrame(()=>{const el=document.querySelector(`.door[data-n="${just}"]`);if(el)el.classList.add('open')}));
-  const N=state.people.length,P=present().length,total=24+(state.bonus?1:0),opened=state.draws.filter(d=>d.door<=total).length,pl=pool().length;
-  $('#stat').innerHTML=`<li><b>${N}</b> deltagere</li><li><b>${P}</b> til stede</li><li><b>${opened}</b> af ${total} låger åbnet</li><li><b>${pl}</b> i puljen</li>`;
+function render(skip){
+  skip=skip||new Set();
+  document.body.classList.toggle('ro',!canEdit());
+  const B=Math.max(0,state.bonusCount|0);
+  $('#grid').innerHTML=ORDER.map((n,i)=>doorHTML(n,i,skip)).join('');
+  $('#bonus').hidden=!B;
+  $('#bgrid').innerHTML=Array.from({length:B},(_,k)=>doorHTML(25+k,k+1,skip)).join('');
+  const N=state.people.length,P=present().length,total=24+B,opened=state.draws.filter(d=>d.door<=total).length,pl=pool().length;
+  $('#stat').innerHTML=`<li><b>${N}</b> deltagere</li><li><b>${P}</b> til stede</li><li><b>${opened}</b> af ${total} låger åbnet</li><li><b>${pl}</b> mangler at vinde</li>`;
   let note='';
-  if(!N)note='Tilføj deltagere for at komme i gang.';
-  else if(N>24)note=`${N} deltagere og 24 låger: ${N-24} ${N-24===1?'person':'personer'} bliver ikke trukket.`+(state.bonus?' Bonuslågen er slået til.':' Du kan slå en bonuslåge til under Indstillinger.');
-  else if(N<24)note='Der er færre deltagere end låger. Når alle til stede har vundet, kan der trækkes gengangere.';
+  if(!loaded)note=loadErr?'':'Henter kalenderen …';
+  else if(!N)note='Der er ingen deltagere endnu.';
+  else if(N>total)note=`${N} deltagere og ${total} låger: ${N-total} ${N-total===1?'person':'personer'} bliver ikke trukket.`;
+  else if(N===total)note=B?`Alle ${N} får en låge: 24 almindelige og ${B} bonuslåger.`:`Alle ${N} får en låge.`;
+  else note='Der er flere låger end deltagere. Når alle til stede har vundet, kan der trækkes gengangere.';
   $('#note').textContent=note;
-  const t=new Date(),due=ORDER.filter(n=>isDue(n)&&!drawFor(n)).length;
-  $('#hint').textContent=t.getMonth()!==11?'Kalenderen starter 1. december. Prøv den gerne af nu, og luk lågerne igen under Indstillinger.':due?`${due} ${due===1?'låge venter':'låger venter'} i dag. De lyser op.`:'Alle dagens låger er åbnet.';
+  const t=new Date(),due=[...ORDER,...Array.from({length:B},(_,k)=>25+k)].filter(n=>isDue(n)&&!drawFor(n)).length;
+  let hint;
+  if(loadErr)hint='Kalenderen kunne ikke hentes. Prøv at genindlæse siden.';
+  else if(t.getMonth()!==11)hint='Kalenderen starter 1. december.';
+  else hint=due?`${due} ${due===1?'låge venter':'låger venter'} i dag. De lyser op.`:'Alle dagens låger er åbnet.';
+  if(!canEdit()&&!loadErr)hint+=' Siden opdaterer sig selv.';
+  $('#hint').textContent=hint;
   const won=new Map(state.draws.map(d=>[d.pid,d.door]));
   const ppl=[...state.people].sort((a,b)=>a.name.localeCompare(b.name,'da'));
-  $('#people').innerHTML=ppl.length?ppl.map(p=>`<li class="${p.away?'away':''}"><span class="nm">${esc(p.name)}</span>${won.has(p.id)?`<span class="tag">${won.get(p.id)===25?'★':'Låge '+won.get(p.id)}</span>`:''}<button type="button" class="pill" data-act="away" data-id="${p.id}" aria-label="${esc(p.name)} er ${p.away?'væk':'til stede'}. Skift">${p.away?'Væk':'Til stede'}</button><button type="button" class="x" data-act="del" data-id="${p.id}" aria-label="Fjern ${esc(p.name)}">×</button></li>`).join(''):'<li><span class="nm" style="color:var(--muted);font-weight:400">Ingen deltagere endnu.</span></li>';
+  const ed=canEdit();
+  $('#people').innerHTML=ppl.length?ppl.map(p=>`<li class="${p.away?'away':''}"><span class="nm">${esc(p.name)}</span>${won.has(p.id)?`<span class="tag">${won.get(p.id)>24?'★'+(won.get(p.id)-24):'Låge '+won.get(p.id)}</span>`:''}${ed?`<button type="button" class="pill" data-act="away" data-id="${p.id}" aria-label="${esc(p.name)} er ${p.away?'væk':'til stede'}. Skift">${p.away?'Væk':'Til stede'}</button><button type="button" class="x" data-act="del" data-id="${p.id}" aria-label="Fjern ${esc(p.name)}">×</button>`:p.away?'<span class="awaytag">Væk</span>':''}</li>`).join(''):'<li><span class="nm" style="color:var(--muted);font-weight:400">Ingen deltagere endnu.</span></li>';
   $('#pcount').textContent=`${N} i alt`;
-  $('#samplebox').hidden=!state.sample;
   $('#lcount').textContent=state.draws.length?`${state.draws.length} trukket`:'';
-  $('#log').innerHTML=state.draws.length?'<ol class="log">'+[...state.draws].reverse().map(d=>`<li><span class="n">${d.door===25?'★':d.door}</span><span><b>${esc(d.name)}</b>${d.repeat?' <em>gengænger</em>':''}</span><span class="d">${fmt(d.at)}</span></li>`).join('')+'</ol>':'<p class="empty">Ingen låger åbnet endnu.</p>';
-  $('#bonusChk').checked=!!state.bonus;
+  $('#log').innerHTML=state.draws.length?'<ol class="log">'+[...state.draws].reverse().map(d=>`<li><span class="n">${d.door>24?'★'+(d.door-24):d.door}</span><span><b>${esc(d.name)}</b>${d.repeat?' <em>gengænger</em>':''}</span><span class="d">${fmt(d.at)}</span></li>`).join('')+'</ol>':'<p class="empty">Ingen låger åbnet endnu.</p>';
+  if(document.activeElement!==$('#bonusN'))$('#bonusN').value=B;
   $('#undo').disabled=!state.draws.length;
+  $('#foot').textContent=state.updated?`Sidst ændret ${fmt(state.updated)} kl. ${hhmm(new Date(state.updated))}.`:'';
+  renderAdmin();
 }
 
+function renderAdmin(){
+  const bar=$('#adminbar');bar.hidden=!ADMIN;if(!ADMIN)return;
+  $('#connect').hidden=connected;$('#logout').hidden=!connected;
+  const c=$('#connected');c.hidden=!connected;c.textContent=connected?`Forbundet til ${cfg.owner}/${cfg.repo}`:'';
+  if(!connected){const g=guess();$('#owner').value=$('#owner').value||cfg.owner||g.owner;$('#repo').value=$('#repo').value||cfg.repo||g.repo}
+  const old=norm(lsGet(OLDKEY)),m=$('#migrate');
+  const show=connected&&!state.draws.length&&old&&old.draws.length>0;
+  m.hidden=!show;if(show)m.textContent=`Overfør ${old.draws.length} ${old.draws.length===1?'trækning':'trækninger'} fra den gamle version`;
+}
+function guess(){const h=location.hostname;if(!h.endsWith('.github.io'))return{owner:'',repo:''};const owner=h.split('.')[0];return{owner,repo:location.pathname.split('/').filter(Boolean)[0]||owner+'.github.io'}}
+
+/* ---------- Modal and reel ---------- */
 const ov=$('#ov'),reel=$('#reel');
 function modal(mk,title,sub,acts,name){$('#mk').textContent=mk;$('#mt').textContent=title;$('#msub').textContent=sub;$('#macts').innerHTML=acts;reel.textContent=name||'';reel.classList.remove('win');ov.hidden=false;const f=$('#macts button');if(f)f.focus()}
-function closeModal(){if(busy)return;ov.hidden=true;if(pendingOpen){const p=pendingOpen;pendingOpen=null;render(p)}}
+function closeModal(){if(busy||replaying)return;ov.hidden=true;if(pendingOpen){const p=pendingOpen;pendingOpen=null;render(new Set([p]));setTimeout(()=>{const el=document.querySelector(`.door[data-n="${p}"]`);if(el)el.classList.add('open')},40)}}
+function runReel(names,final){
+  const list=[...new Set(names)];
+  return new Promise(res=>{
+    const T=reduce?6:34;let i=0,last='';
+    const step=()=>{
+      if(i<T){let nm=final;if(list.length>1){do{nm=list[rnd(list.length)]}while(nm===last)}last=nm;reel.textContent=nm;i++;setTimeout(step,reduce?150:45+430*(i/T)**3);return}
+      reel.textContent=final;reel.classList.add('win');res();
+    };
+    step();
+  });
+}
 
 function draw(n){
-  if(busy)return;curN=n;
+  if(busy||replaying)return;curN=n;
   const d=drawFor(n);
   if(d){modal(doorName(n),'Allerede åbnet',`Vundet ${fmt(d.at)}.`,'<button class="btn gold" data-m="close">Luk</button>',d.name);return}
+  if(!canEdit()){toast(ADMIN?'Forbind med GitHub først for at trække.':'Kun administratoren kan åbne låger. Siden opdaterer sig selv.');return}
   const pr=present(),pl=pool();
   if(!pr.length){modal(doorName(n),'Ingen at trække','Der er ingen deltagere markeret som til stede.','<button class="btn gold" data-m="close">Luk</button>','');return}
   if(!pl.length){modal(doorName(n),'Alle har vundet','Alle, der er til stede, har allerede vundet en låge.','<button class="btn gold" data-m="repeat">Træk blandt alle til stede</button><button class="btn" data-m="close">Luk</button>','');return}
   spin(n,pl,false);
 }
-function spin(n,pl,repeat){
-  busy=true;const w=pl[rnd(pl.length)];
+async function spin(n,pl,repeat){
+  busy=true;
+  const w=pl[rnd(pl.length)];
   modal(doorName(n),'Hvem får lågen?',`Trækker blandt ${pl.length} ${pl.length===1?'navn':'navne'}`,'','');
-  const T=reduce?6:34;let i=0,last='';
-  const step=()=>{
-    if(i<T){let nm=w.name;if(pl.length>1){do{nm=pl[rnd(pl.length)].name}while(nm===last)}last=nm;reel.textContent=nm;i++;setTimeout(step,reduce?150:45+430*(i/T)**3);return}
-    reel.textContent=w.name;reel.classList.add('win');
-    state.draws.push({door:n,pid:w.id,name:w.name,at:new Date().toISOString(),repeat});
-    state.sample=false;save();pendingOpen=n;busy=false;
-    $('#mt').textContent='Tillykke!';$('#msub').textContent=`${w.name} åbner ${n===25?'bonuslågen':'låge '+n}.`;
-    $('#macts').innerHTML='<button class="btn gold" data-m="close">Åbn lågen</button>';$('#macts button').focus();
-  };
-  step();
+  const rec={door:n,pid:w.id,name:w.name,at:new Date().toISOString(),repeat};
+  state.draws.push(rec);
+  const saving=push(`${doorName(n)}: ${w.name}`);
+  const anim=runReel(pl.map(p=>p.name),w.name);
+  try{
+    await Promise.all([anim,saving]);
+    pendingOpen=n;
+    $('#mt').textContent='Tillykke!';$('#msub').textContent=`${w.name} åbner ${doorName(n).toLowerCase()}.`;
+    $('#macts').innerHTML='<button class="btn gold" data-m="close">Åbn lågen</button>';
+  }catch(e){
+    await anim;
+    state.draws=state.draws.filter(x=>x!==rec);
+    reel.classList.remove('win');reel.textContent='Ikke gemt';
+    $('#mt').textContent='Noget gik galt';$('#msub').textContent=`Trækningen blev ikke gemt, fordi ${e.message}. Prøv igen.`;
+    $('#macts').innerHTML='<button class="btn gold" data-m="close">Luk</button>';
+    render();
+  }finally{busy=false;const f=$('#macts button');if(f)f.focus()}
 }
 
 function arm(btn,label,fn){
@@ -313,46 +460,68 @@ function arm(btn,label,fn){
   setTimeout(()=>{if(btn.dataset.armed){delete btn.dataset.armed;btn.textContent=btn.dataset.old}},4000);
 }
 
+/* ---------- Events ---------- */
 document.addEventListener('click',e=>{
   const door=e.target.closest('.door');if(door){draw(+door.dataset.n);return}
   const m=e.target.closest('[data-m]');
-  if(m){if(m.dataset.m==='repeat'){spin(curN,present(),true)}else closeModal();return}
+  if(m){if(m.dataset.m==='repeat')spin(curN,present(),true);else closeModal();return}
   if(e.target===ov){closeModal();return}
   const a=e.target.closest('[data-act]');
-  if(a){const p=state.people.find(x=>x.id===a.dataset.id);if(!p)return;
-    if(a.dataset.act==='away'){p.away=!p.away}
-    else{state.people=state.people.filter(x=>x!==p);toast(`${p.name} er fjernet.`)}
-    save();render();return}
+  if(a&&canEdit()){const p=state.people.find(x=>x.id===a.dataset.id);if(!p)return;
+    if(a.dataset.act==='away'){p.away=!p.away;later(`${p.name} er ${p.away?'væk':'til stede'}`)}
+    else{state.people=state.people.filter(x=>x!==p);toast(`${p.name} er fjernet.`);later(`Fjern ${p.name}`)}
+    render()}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)closeModal()});
 
+$('#connect').addEventListener('submit',e=>{
+  e.preventDefault();
+  cfg={owner:$('#owner').value.trim(),repo:$('#repo').value.trim(),token:$('#token').value.trim()||cfg.token||''};
+  if(!cfg.owner||!cfg.repo||!cfg.token){setSync('Udfyld brugernavn, repository og nøgle.',true);return}
+  $('#token').value='';connect();
+});
+$('#logout').addEventListener('click',e=>arm(e.currentTarget,'Klik igen for at glemme',()=>{lsSet(CFGKEY,null);cfg={};connected=false;setSync('Nøglen er glemt på denne computer.');render();fetchPublic(true)}));
+$('#migrate').addEventListener('click',()=>{
+  const old=norm(lsGet(OLDKEY));if(!old)return;
+  const by=new Map(state.people.map(p=>[p.name.toLowerCase(),p]));
+  state.draws=old.draws.map(d=>{const p=by.get(String(d.name).toLowerCase());return{...d,pid:p?p.id:'gammel-'+d.pid}});
+  render();push('Overfør tidligere trækninger').then(()=>toast('Trækningerne er overført.')).catch(()=>{});
+});
 $('#add').addEventListener('click',()=>{
   const ta=$('#names'),have=new Set(state.people.map(p=>p.name.toLowerCase()));
   const list=ta.value.split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean);
   let added=0,dup=0;
   for(const name of list){if(have.has(name.toLowerCase())){dup++;continue}have.add(name.toLowerCase());state.people.push({id:uid(),name,away:false});added++}
-  ta.value='';save();render();
+  ta.value='';render();
+  if(added)later(`Tilføj ${added} ${added===1?'deltager':'deltagere'}`);
   if(list.length)toast(`${added} ${added===1?'navn':'navne'} tilføjet`+(dup?`, ${dup} fandtes allerede.`:'.'));
 });
 $('#names').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))$('#add').click()});
-$('#clearSample').addEventListener('click',e=>arm(e.currentTarget,'Klik igen for at fjerne',()=>{state.people=[];state.draws=[];state.sample=false;save();render();$('#names').focus()}));
-$('#undo').addEventListener('click',()=>{const d=state.draws.pop();if(!d)return;save();render();toast(`${doorName(d.door)} er lukket igen. ${d.name} er tilbage i puljen.`)});
-$('#reset').addEventListener('click',e=>arm(e.currentTarget,'Klik igen for at lukke alle',()=>{state.draws=[];save();render();toast('Alle låger er lukket igen.')}));
-$('#restore').addEventListener('click',e=>arm(e.currentTarget,'Klik igen for at gendanne',()=>{useList(state);save();render();toast('Navnelisten er gendannet. Åbnede låger er bevaret.')}));
-$('#bonusChk').addEventListener('change',e=>{state.bonus=e.target.checked;save();render()});
+$('#undo').addEventListener('click',()=>{
+  if(!canEdit())return;const d=state.draws.pop();if(!d)return;render();
+  push(`Fortryd ${doorName(d.door).toLowerCase()}`).then(()=>toast(`${doorName(d.door)} er lukket igen. ${d.name} er tilbage i puljen.`)).catch(e=>{state.draws.push(d);render();toast('Kunne ikke fortryde: '+e.message)});
+});
+$('#reset').addEventListener('click',e=>arm(e.currentTarget,'Klik igen for at lukke alle',()=>{state.draws=[];render();push('Luk alle låger').then(()=>toast('Alle låger er lukket igen.')).catch(()=>{})}));
+$('#bonusN').addEventListener('change',e=>{const v=Math.max(0,Math.min(20,parseInt(e.target.value,10)||0));state.bonusCount=v;render();later(`Antal bonuslåger: ${v}`)});
+$('#bonusFit').addEventListener('click',()=>{state.bonusCount=Math.max(0,state.people.length-24);render();later(`Antal bonuslåger: ${state.bonusCount}`);toast(`${state.bonusCount} bonuslåger.`)});
 $('#copy').addEventListener('click',()=>{
   const txt=JSON.stringify(state);
   const fallback=()=>{const b=$('#bk');b.value=txt;b.focus();b.select();toast('Teksten står i feltet. Kopiér den selv.')};
-  try{navigator.clipboard.writeText(txt).then(()=>toast('Backup kopieret. Gem den fx i en mail til dig selv.'),fallback)}catch(err){fallback()}
+  try{navigator.clipboard.writeText(txt).then(()=>toast('Backup kopieret.'),fallback)}catch(err){fallback()}
 });
 $('#load').addEventListener('click',()=>{
-  try{const s=JSON.parse($('#bk').value);if(!valid(s))throw 0;state=s;save();render();$('#bk').value='';toast('Backup indlæst.')}
+  try{const s=norm(JSON.parse($('#bk').value));if(!s)throw 0;state=s;render();$('#bk').value='';push('Indlæs backup').then(()=>toast('Backup indlæst og gemt.')).catch(()=>{})}
   catch(err){toast('Det ligner ikke en gyldig backup.')}
 });
 
-function start(data){state=migrate(valid(data)?data:(load()||fresh()));save();sky();render()}
-window.claude?.hot?.snapshot?.(()=>state);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+let today=new Date().toDateString();
+const tick=()=>{const d=new Date().toDateString();if(d!==today&&ov.hidden&&!busy){today=d;render()}};
+setInterval(tick,60000);
+setInterval(()=>fetchPublic(false),30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();fetchPublic(false)}});
+
+sky();render();
+if(ADMIN&&cfg.token&&cfg.owner&&cfg.repo)connect();else fetchPublic(true);
 }
 </script>
 </body>

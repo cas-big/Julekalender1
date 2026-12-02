@@ -170,15 +170,8 @@
    "name": "Camilla",
    "at": "2026-12-02T12:51:44.231Z",
    "repeat": false
-  },
-  {
-   "door": 3,
-   "pid": "p06",
-   "name": "Kristine",
-   "at": "2026-12-02T13:06:47.510Z",
-   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-02T13:06:47.926Z"
+ "updated": "2026-12-02T13:06:58.318Z"
 }

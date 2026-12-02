@@ -144,8 +144,18 @@
    "id": "p29",
    "name": "Christian",
    "away": false
+  },
+  {
+   "id": "p30",
+   "name": "Aysel",
+   "away": false
+  },
+  {
+   "id": "p31",
+   "name": "Casper",
+   "away": false
   }
  ],
  "draws": [],
- "bonusCount": 5
+ "bonusCount": 7
 }

@@ -156,6 +156,15 @@
    "away": false
   }
  ],
- "draws": [],
- "bonusCount": 7
+ "draws": [
+  {
+   "door": 1,
+   "pid": "p19",
+   "name": "Heidi H",
+   "at": "2026-12-02T12:50:31.428Z",
+   "repeat": false
+  }
+ ],
+ "bonusCount": 7,
+ "updated": "2026-12-02T12:50:31.945Z"
 }

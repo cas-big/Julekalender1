@@ -191,8 +191,15 @@
    "name": "Signe",
    "at": "2026-12-04T15:37:57.738Z",
    "repeat": false
+  },
+  {
+   "door": 6,
+   "pid": "p30",
+   "name": "Aysel",
+   "at": "2026-12-04T15:39:07.824Z",
+   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-04T15:37:58.570Z"
+ "updated": "2026-12-04T15:39:08.203Z"
 }

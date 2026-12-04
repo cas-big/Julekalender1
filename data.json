@@ -184,15 +184,8 @@
    "name": "Hanne",
    "at": "2026-12-04T15:37:05.152Z",
    "repeat": false
-  },
-  {
-   "door": 5,
-   "pid": "p29",
-   "name": "Christian",
-   "at": "2026-12-04T15:37:46.118Z",
-   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-04T15:37:46.444Z"
+ "updated": "2026-12-04T15:37:56.831Z"
 }

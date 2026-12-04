@@ -177,8 +177,15 @@
    "name": "Arabella",
    "at": "2026-12-03T10:36:20.385Z",
    "repeat": false
+  },
+  {
+   "door": 4,
+   "pid": "p05",
+   "name": "Hanne",
+   "at": "2026-12-04T15:37:05.152Z",
+   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-03T10:36:21.112Z"
+ "updated": "2026-12-04T15:37:05.613Z"
 }

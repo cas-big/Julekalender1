@@ -212,15 +212,8 @@
    "name": "Martin",
    "at": "2026-12-08T10:34:00.556Z",
    "repeat": false
-  },
-  {
-   "door": 9,
-   "pid": "p04",
-   "name": "Erik",
-   "at": "2026-12-08T10:34:43.981Z",
-   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-08T10:34:44.365Z"
+ "updated": "2026-12-08T10:34:57.984Z"
 }

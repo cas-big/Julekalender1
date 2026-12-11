@@ -226,15 +226,8 @@
    "name": "Casper",
    "at": "2026-12-08T10:36:46.910Z",
    "repeat": false
-  },
-  {
-   "door": 11,
-   "pid": "p28",
-   "name": "Thomas A",
-   "at": "2026-12-11T10:28:42.786Z",
-   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-11T10:28:43.558Z"
+ "updated": "2026-12-11T10:28:59.316Z"
 }

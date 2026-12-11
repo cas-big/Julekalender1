@@ -240,15 +240,8 @@
    "name": "Nina",
    "at": "2026-12-11T10:31:09.560Z",
    "repeat": false
-  },
-  {
-   "door": 13,
-   "pid": "p14",
-   "name": "Thomas B",
-   "at": "2026-12-11T10:31:57.033Z",
-   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-11T10:31:57.979Z"
+ "updated": "2026-12-11T10:32:07.534Z"
 }

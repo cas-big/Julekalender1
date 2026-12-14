@@ -38,7 +38,7 @@
   {
    "id": "p08",
    "name": "Maiken",
-   "away": true
+   "away": false
   },
   {
    "id": "p09",
@@ -264,5 +264,5 @@
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-14T12:20:18.152Z"
+ "updated": "2026-12-14T12:20:19.715Z"
 }

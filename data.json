@@ -247,8 +247,15 @@
    "name": "Rikke",
    "at": "2026-12-11T10:32:07.951Z",
    "repeat": false
+  },
+  {
+   "door": 14,
+   "pid": "p21",
+   "name": "Jeanette",
+   "at": "2026-12-14T10:31:54.053Z",
+   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-14T10:28:47.575Z"
+ "updated": "2026-12-14T10:31:54.571Z"
 }

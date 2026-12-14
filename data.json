@@ -3,7 +3,7 @@
   {
    "id": "p01",
    "name": "Nina B",
-   "away": false
+   "away": true
   },
   {
    "id": "p02",
@@ -250,5 +250,5 @@
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-14T10:28:33.584Z"
+ "updated": "2026-12-14T10:28:39.907Z"
 }

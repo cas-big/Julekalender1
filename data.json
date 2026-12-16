@@ -18,7 +18,7 @@
   {
    "id": "p04",
    "name": "Erik",
-   "away": true
+   "away": false
   },
   {
    "id": "p05",
@@ -285,5 +285,5 @@
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-16T13:27:37.325Z"
+ "updated": "2026-12-16T13:27:39.653Z"
 }

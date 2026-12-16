@@ -98,7 +98,7 @@
   {
    "id": "p20",
    "name": "Heidi P",
-   "away": false
+   "away": true
   },
   {
    "id": "p21",
@@ -285,5 +285,5 @@
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-16T13:27:29.133Z"
+ "updated": "2026-12-16T13:27:31.118Z"
 }

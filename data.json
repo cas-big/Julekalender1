@@ -282,15 +282,8 @@
    "name": "Mathilde",
    "at": "2026-12-16T10:36:34.791Z",
    "repeat": false
-  },
-  {
-   "door": 25,
-   "pid": "p12",
-   "name": "Sander",
-   "at": "2026-12-16T13:28:09.421Z",
-   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-16T13:28:09.747Z"
+ "updated": "2026-12-16T13:28:22.121Z"
 }

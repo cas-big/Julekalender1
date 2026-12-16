@@ -261,8 +261,15 @@
    "name": "Thomas B",
    "at": "2026-12-14T10:33:41.666Z",
    "repeat": false
+  },
+  {
+   "door": 16,
+   "pid": "p08",
+   "name": "Maiken",
+   "at": "2026-12-16T10:35:47.819Z",
+   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-16T10:35:21.786Z"
+ "updated": "2026-12-16T10:35:48.248Z"
 }

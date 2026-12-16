@@ -3,7 +3,7 @@
   {
    "id": "p01",
    "name": "Nina B",
-   "away": true
+   "away": false
   },
   {
    "id": "p02",
@@ -33,7 +33,7 @@
   {
    "id": "p07",
    "name": "Lissi",
-   "away": true
+   "away": false
   },
   {
    "id": "p08",
@@ -58,7 +58,7 @@
   {
    "id": "p12",
    "name": "Sander",
-   "away": true
+   "away": false
   },
   {
    "id": "p13",
@@ -73,7 +73,7 @@
   {
    "id": "p15",
    "name": "Tim",
-   "away": true
+   "away": false
   },
   {
    "id": "p16",
@@ -108,7 +108,7 @@
   {
    "id": "p22",
    "name": "Kamma",
-   "away": true
+   "away": false
   },
   {
    "id": "p23",
@@ -133,12 +133,12 @@
   {
    "id": "p27",
    "name": "Thomas Lund",
-   "away": true
+   "away": false
   },
   {
    "id": "p28",
    "name": "Thomas A",
-   "away": true
+   "away": false
   },
   {
    "id": "p29",
@@ -285,5 +285,5 @@
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-16T13:27:31.118Z"
+ "updated": "2026-12-16T13:27:37.325Z"
 }

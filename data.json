@@ -108,7 +108,7 @@
   {
    "id": "p22",
    "name": "Kamma",
-   "away": true
+   "away": false
   },
   {
    "id": "p23",
@@ -299,5 +299,5 @@
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-17T10:33:19.192Z"
+ "updated": "2026-12-17T10:33:21.385Z"
 }

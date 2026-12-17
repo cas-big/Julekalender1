@@ -289,8 +289,15 @@
    "name": "Christian",
    "at": "2026-12-17T10:32:12.279Z",
    "repeat": false
+  },
+  {
+   "door": 20,
+   "pid": "p07",
+   "name": "Lissi",
+   "at": "2026-12-17T10:32:25.390Z",
+   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-17T10:32:12.655Z"
+ "updated": "2026-12-17T10:32:25.648Z"
 }

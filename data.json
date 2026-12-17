@@ -133,12 +133,12 @@
   {
    "id": "p27",
    "name": "Thomas Lund",
-   "away": true
+   "away": false
   },
   {
    "id": "p28",
    "name": "Thomas A",
-   "away": true
+   "away": false
   },
   {
    "id": "p29",
@@ -299,5 +299,5 @@
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-17T10:33:12.310Z"
+ "updated": "2026-12-17T10:33:15.543Z"
 }

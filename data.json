@@ -113,7 +113,7 @@
   {
    "id": "p23",
    "name": "Kako",
-   "away": false
+   "away": true
   },
   {
    "id": "p24",
@@ -285,5 +285,5 @@
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-17T10:01:51.743Z"
+ "updated": "2026-12-17T10:01:53.467Z"
 }

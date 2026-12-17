@@ -3,7 +3,7 @@
   {
    "id": "p01",
    "name": "Nina B",
-   "away": true
+   "away": false
   },
   {
    "id": "p02",
@@ -58,7 +58,7 @@
   {
    "id": "p12",
    "name": "Sander",
-   "away": true
+   "away": false
   },
   {
    "id": "p13",
@@ -73,7 +73,7 @@
   {
    "id": "p15",
    "name": "Tim",
-   "away": true
+   "away": false
   },
   {
    "id": "p16",
@@ -299,5 +299,5 @@
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-17T10:33:15.543Z"
+ "updated": "2026-12-17T10:33:19.192Z"
 }

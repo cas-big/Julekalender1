@@ -78,12 +78,12 @@
   {
    "id": "p16",
    "name": "Anne",
-   "away": true
+   "away": false
   },
   {
    "id": "p17",
    "name": "Arne",
-   "away": true
+   "away": false
   },
   {
    "id": "p18",
@@ -98,7 +98,7 @@
   {
    "id": "p20",
    "name": "Heidi P",
-   "away": true
+   "away": false
   },
   {
    "id": "p21",
@@ -327,5 +327,5 @@
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-18T14:09:58.938Z"
+ "updated": "2026-12-18T14:18:10.474Z"
 }

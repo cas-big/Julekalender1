@@ -296,8 +296,15 @@
    "name": "Lissi",
    "at": "2026-12-17T10:32:25.390Z",
    "repeat": false
+  },
+  {
+   "door": 21,
+   "pid": "p23",
+   "name": "Kako",
+   "at": "2026-12-18T14:08:50.221Z",
+   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-18T14:08:29.380Z"
+ "updated": "2026-12-18T14:08:50.470Z"
 }

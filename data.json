@@ -303,8 +303,15 @@
    "name": "Kako",
    "at": "2026-12-18T14:08:50.221Z",
    "repeat": false
+  },
+  {
+   "door": 22,
+   "pid": "p12",
+   "name": "Sander",
+   "at": "2026-12-18T14:09:13.240Z",
+   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-18T14:08:50.470Z"
+ "updated": "2026-12-18T14:09:13.612Z"
 }

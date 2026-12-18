@@ -310,8 +310,15 @@
    "name": "Sander",
    "at": "2026-12-18T14:09:13.240Z",
    "repeat": false
+  },
+  {
+   "door": 23,
+   "pid": "p22",
+   "name": "Kamma",
+   "at": "2026-12-18T14:09:26.685Z",
+   "repeat": false
   }
  ],
  "bonusCount": 7,
- "updated": "2026-12-18T14:09:13.612Z"
+ "updated": "2026-12-18T14:09:26.923Z"
 }
